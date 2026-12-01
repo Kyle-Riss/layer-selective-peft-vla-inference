@@ -1,7 +1,22 @@
-# E6-VLA Inference
+# layer-selective-peft-vla-inference
 
-Dobot E6 로봇 팔을 위한 π0.5 VLA(Vision-Language-Action) 추론 파이프라인입니다.  
-[Physical Intelligence의 openpi](https://github.com/physical-intelligence/openpi) 기반으로, Jetson AGX Orin 환경에 맞게 구성되어 있습니다.
+On-robot inference for **Layer-Selective PEFT of Pi-Zero VLA for Trajectory Prediction and
+Control on Cross-Embodiment Robot Arms** (Journal of the Korea Society of Computer and
+Information, 31(11), 2026): a π0.5 policy on a Dobot Magician E6, served on an NVIDIA Jetson
+AGX Orin and executed through ROS 2. Based on [openpi](https://github.com/Physical-Intelligence/openpi).
+
+| Stage | Repository |
+|---|---|
+| Data collection | [`dobot-xarm-datacollect`](https://github.com/Kyle-Riss/dobot-xarm-datacollect) at tag `paper1-kci2026` |
+| Training | [`layer-selective-peft-vla`](https://github.com/Kyle-Riss/layer-selective-peft-vla) (config `pi05_magician_e6_lspeft`) |
+| JAX → PyTorch export | [`peft-lora-fold`](https://github.com/Kyle-Riss/peft-lora-fold) at tag `paper1-kci2026` |
+| **On-robot inference** | this repository — the paper's model is served by `run_server_v23.sh` |
+
+On-device measurements and the evidence behind the paper's system description are in
+`docs/STAGE1_PAPER_EVIDENCE.md`; figures 3–5 (system configuration, control loop, deployment
+runtime) are in `docs/`. The config was trained as `pi05_e6_v23_lora`; that name still resolves.
+
+아래는 운영 문서(한국어)다.
 
 ## 📖 문서 읽는 순서
 

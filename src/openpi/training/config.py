@@ -1685,7 +1685,7 @@ _CONFIGS = [
     ),
     # v23: vision LoRA Late (18~26), same dataset/action contract as v16
     TrainConfig(
-        name="pi05_e6_v23_lora",
+        name="pi05_magician_e6_lspeft",  # formerly pi05_e6_v23_lora (the paper's v23)
         model=pi0_config.Pi0Config(
             pi05=True,
             action_dim=32,
@@ -1813,13 +1813,21 @@ if len({config.name for config in _CONFIGS}) != len(_CONFIGS):
     raise ValueError("Config names must be unique.")
 _CONFIGS_DICT = {config.name: config for config in _CONFIGS}
 
+# Name the paper's main config was trained and exported under. Bundles record it.
+LEGACY_CONFIG_ALIASES: dict[str, str] = {
+    "pi05_e6_v23_lora": "pi05_magician_e6_lspeft",
+}
+
 
 def cli() -> TrainConfig:
     return tyro.extras.overridable_config_cli({k: (k, v) for k, v in _CONFIGS_DICT.items()})
 
 
 def get_config(config_name: str) -> TrainConfig:
-    """Get a config by name."""
+    """Get a config by name. Names in LEGACY_CONFIG_ALIASES resolve to their current config."""
+    if config_name in LEGACY_CONFIG_ALIASES:
+        logging.warning("config %r was renamed to %r", config_name, LEGACY_CONFIG_ALIASES[config_name])
+        config_name = LEGACY_CONFIG_ALIASES[config_name]
     if config_name not in _CONFIGS_DICT:
         closest = difflib.get_close_matches(config_name, _CONFIGS_DICT.keys(), n=1, cutoff=0.0)
         closest_str = f" Did you mean '{closest[0]}'? " if closest else ""
