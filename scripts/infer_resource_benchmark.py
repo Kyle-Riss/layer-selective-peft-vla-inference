@@ -144,7 +144,7 @@ def main():
                     help="샘플링 주기(초). e6 추론은 짧아서 smolvla(0.05)보다 촘촘히")
     ap.add_argument("--tegra-interval", type=int, default=50, help="tegrastats 주기(ms)")
     ap.add_argument("--gap", type=float, default=0.0, help="추론 사이 대기(초). 0=back-to-back")
-    ap.add_argument("--label", default="pi05_e6_v23_lora")
+    ap.add_argument("--label", default="pi05_magician_e6_lspeft")
     ap.add_argument("--out-json", default=os.path.join(os.path.dirname(__file__), "infer_resource_result.json"))
     args = ap.parse_args()
 

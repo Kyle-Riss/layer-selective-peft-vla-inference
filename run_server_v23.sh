@@ -33,7 +33,7 @@ export TORCHDYNAMO_DISABLE=1
 
 echo "=============================="
 echo " v23 정책 서버"
-echo " config : pi05_e6_v23_lora"
+echo " config : pi05_magician_e6_lspeft"
 echo " ckpt   : $CHECKPOINT_DIR"
 echo " port   : 8000"
 echo " state  : 7D (dummy joint 없음)"
@@ -46,5 +46,5 @@ echo ""
 python "$REPO/scripts/serve_policy.py" \
     --port 8000 \
     policy:checkpoint \
-    --policy.config pi05_e6_v23_lora \
+    --policy.config pi05_magician_e6_lspeft \
     --policy.dir "$CHECKPOINT_DIR"
