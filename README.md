@@ -43,7 +43,7 @@ runtime) are in `docs/`. The config was trained as `pi05_e6_v23_lora`; that name
 
 **옛 문서 (ROS2 이전, 2026-04 기준 — 지금 실행에는 쓰지 말 것)**
 
-11. [docs/USAGE.md](docs/USAGE.md) — `run_e6_client.py` 기반 (이 파일은 지금 레포에 없다)
+11. [docs/USAGE.md](docs/USAGE.md) — `examples/e6/run_e6_client.py` 기반 (ROS2 이전 클라이언트)
 12. [docs/INFERENCE.md](docs/INFERENCE.md) — move-one 시절 추론 가이드
 13. [docs/ROBOT_INFERENCE.md](docs/ROBOT_INFERENCE.md) — 같은 시기, 20Hz 기준
 14. [docs/ACTION_CHUNKING_20HZ.md](docs/ACTION_CHUNKING_20HZ.md) — 20Hz 환산 (현재는 16Hz)
@@ -133,8 +133,12 @@ runtime) are in `docs/`. The config was trained as `pi05_e6_v23_lora`; that name
 
 ```bash
 cd ~/E6-VLA_INFERENCE
-bash run_server_v17.sh /media/<user>/새\ 볼륨/e6_checkpoints/e6_v17_15000
+bash run_server_v17.sh <checkpoint_dir>/e6_v17_15000
 ```
+
+> 논문 모델(v23, `pi05_magician_e6_lspeft`)은 ServoJ 로 돌린다 ([docs/RUN_DOBOT_E6.md](docs/RUN_DOBOT_E6.md) 참고):
+> `bash run_server_v23.sh <checkpoint_dir>/e6_v23_19999` 후
+> `ros2 launch e6_vla_ros e6_vla.launch.py control_mode:=servoj servoj_t:=0.0625`
 
 ### 터미널 2 — ROS2 추론
 
@@ -265,8 +269,9 @@ ros2 topic pub --once /e6/voice/text_input std_msgs/msg/String \
 | `pi05_e6_v17_lora` | delta | absolute | per_frame_v16 | `e6_checkpoints/e6_v17_15000` |
 | `pi05_e6_v18_lora` | delta | absolute | per_frame_v16 | `e6_checkpoints/e6_v18_20k` |
 | `pi05_e6_v19_lora` | delta | absolute | per_frame_v16 | `e6_checkpoints/e6_v19_20k` |
+| `pi05_magician_e6_lspeft` (= `pi05_e6_v23_lora`, 논문) | delta | absolute | per_frame_v16 | `e6_checkpoints/e6_v23_19999` |
 
-> 체크포인트 기본 경로: `/media/<user>/새 볼륨/e6_checkpoints/`
+> 체크포인트 위치는 로봇 컴퓨터마다 다르다(`<checkpoint_dir>`). 2026-10 기준 경로는 [docs/RUN_DOBOT_E6.md](docs/RUN_DOBOT_E6.md) 참고.
 
 ---
 
@@ -274,7 +279,7 @@ ros2 topic pub --once /e6/voice/text_input std_msgs/msg/String \
 
 ```
 E6-VLA_INFERENCE/
-├── run_server_v17.sh ~ run_server_v19.sh  # 버전별 정책 서버 실행 스크립트
+├── run_server_v10.sh ~ run_server_v26.sh  # 버전별 정책 서버 실행 스크립트 (논문: v23)
 ├── scripts/
 │   ├── serve_policy.py                    # 정책 서버 (WebSocket)
 │   ├── test_train_image_infer.py          # 학습 이미지 기반 추론 테스트
@@ -310,4 +315,4 @@ Foxglove Studio → `ws://<jetson-tailscale-ip>:8765` (Tailscale IP)
 
 ## 관련 레포
 
-- **[6DOF-VLA](https://github.com/Kyle-Riss/6DOF-VLA)** — 학습(fine-tuning) 파이프라인
+- **[layer-selective-peft-vla](https://github.com/Kyle-Riss/layer-selective-peft-vla)** — 학습(fine-tuning) 파이프라인 (옛 이름 6DOF-VLA)

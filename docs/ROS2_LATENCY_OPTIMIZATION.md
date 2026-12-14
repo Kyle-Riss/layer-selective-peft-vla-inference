@@ -205,7 +205,7 @@ AI는 한 번에 **16 스텝짜리 계획**을 만든다.
 # 터미널 1 — 정책 서버 (AI 모델)
 cd ~/E6-VLA_INFERENCE
 source ~/move-one/min-imum/move-one/bin/activate
-bash run_server_v17.sh /media/<user>/새\ 볼륨/e6_checkpoints/e6_v17_15000
+bash run_server_v17.sh <checkpoint_dir>/e6_v17_15000
 
 # 터미널 2 — ROS2 추론 실행 (기본값으로 모든 최적화 적용됨)
 cd ~/E6-VLA_INFERENCE/ros2 && source install/setup.bash
