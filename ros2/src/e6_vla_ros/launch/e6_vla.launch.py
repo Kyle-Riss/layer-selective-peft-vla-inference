@@ -9,6 +9,9 @@ from launch.conditions import IfCondition, UnlessCondition
 from launch.substitutions import LaunchConfiguration, PythonExpression, Command
 from launch_ros.parameter_descriptions import ParameterValue
 
+# Root of this repository on the robot computer; override with E6_VLA_INFERENCE_ROOT.
+_REPO_ROOT = os.environ.get("E6_VLA_INFERENCE_ROOT", os.path.expanduser("~/E6-VLA_INFERENCE"))
+
 
 def generate_launch_description():
     _urdf_file = os.path.join(
@@ -120,7 +123,7 @@ def generate_launch_description():
                 "no_camera": LaunchConfiguration("no_camera"),
             }],
             additional_env={
-                "PYTHONPATH": "/home/<user>/E6-VLA_INFERENCE/hardware/dobot"
+                "PYTHONPATH": os.path.join(_REPO_ROOT, "hardware/dobot")
                               + (":" + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else ""),
             },
         ),
@@ -139,7 +142,7 @@ def generate_launch_description():
                 "action_mode":       LaunchConfiguration("action_mode"),
             }],
             additional_env={
-                "PYTHONPATH": "/home/<user>/E6-VLA_INFERENCE/packages/openpi-client/src"
+                "PYTHONPATH": os.path.join(_REPO_ROOT, "packages/openpi-client/src")
                               + (":" + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else ""),
             },
         ),
@@ -202,7 +205,7 @@ def generate_launch_description():
                 "home_consec_req":             LaunchConfiguration("home_consec_req"),
             }],
             additional_env={
-                "PYTHONPATH": "/home/<user>/E6-VLA_INFERENCE/hardware/dobot"
+                "PYTHONPATH": os.path.join(_REPO_ROOT, "hardware/dobot")
                               + (":" + os.environ["PYTHONPATH"] if os.environ.get("PYTHONPATH") else ""),
             },
         ),

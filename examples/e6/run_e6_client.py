@@ -27,7 +27,7 @@ Dobot E6 추론 클라이언트 — 6DOF-VLA WebSocket 서버 연결 버전
     --port 8000 \\
     policy:checkpoint \\
     --policy.config pi0_e6_freeze_vlm_primitive_176_local \\
-    --policy.dir /home/<user>/26kp/RoboVLA/checkpoints/pi0_e6_freeze_vlm_primitive_176_local/e6_primitive176_baseinit_20260405_2052/35000
+    --policy.dir <checkpoint_dir>/pi0_e6_freeze_vlm_primitive_176_local/e6_primitive176_baseinit_20260405_2052/35000
 
   # UR5-style 체크포인트:
   PYTHONPATH=~/move-one/openpi/src \\
@@ -35,7 +35,7 @@ Dobot E6 추론 클라이언트 — 6DOF-VLA WebSocket 서버 연결 버전
     --port 8000 \\
     policy:checkpoint \\
     --policy.config pi0_e6_freeze_vlm_primitive_176_local_ur5 \\
-    --policy.dir /home/<user>/26kp/RoboVLA/checkpoints/pi0_e6_freeze_vlm_primitive_176_local_ur5/.../35000
+    --policy.dir <checkpoint_dir>/pi0_e6_freeze_vlm_primitive_176_local_ur5/.../35000
 
 클라이언트 실행 예 (approach red object, 자동 return↔approach 순환):
   source ~/move-one/min-imum/move-one/bin/activate

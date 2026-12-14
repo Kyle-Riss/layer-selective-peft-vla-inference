@@ -3,7 +3,7 @@
 MPCSmoother 오프라인 단위테스트 (ROS 불필요).
 
 실행:
-  /home/<user>/move-one/min-imum/move-one/bin/python \
+  <venv>/bin/python \
       ros2/src/e6_vla_ros/test/test_trajectory_smoother.py
 
 검증 항목 (plan: lively-stargazing-whisper.md §검증):

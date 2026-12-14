@@ -61,7 +61,7 @@ xArm 수집(`xarm_vla_collector`)은 별도 스키마(`SCHEMA_VERSION=6`, CSV 72
   "robot_ip": "192.168.5.1",
 
   "policy_source_commit": "8b46000",
-  "policy_source_repo": "/home/<user>/E6-VLA_INFERENCE",
+  "policy_source_repo": "<inference_repo>",
   "openpi_variant": "local src/openpi",
   "inference_location": "local",
 
