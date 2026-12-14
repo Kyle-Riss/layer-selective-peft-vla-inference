@@ -39,7 +39,7 @@ def main():
     try:
         dashboard = DobotApiDashboard(args.robot_ip, 29999)
         ret = dashboard.RobotMode()
-        print(f"  [29999] Dashboard: OK (RobotMode 응답)")
+        print("  [29999] Dashboard: OK (RobotMode 응답)")
         ok_count += 1
     except Exception as e:
         print(f"  [29999] Dashboard: 실패 - {e}")
@@ -48,7 +48,7 @@ def main():
     try:
         move_api = DobotApiDashboard(args.robot_ip, 30004)
         # Motion 포트는 연결만 확인 (실제 이동 명령은 보내지 않음)
-        print(f"  [30004] Motion: 연결됨 (OK)")
+        print("  [30004] Motion: 연결됨 (OK)")
         ok_count += 1
     except Exception as e:
         print(f"  [30004] Motion: 실패 - {e}")
@@ -58,10 +58,10 @@ def main():
         feed = DobotApiFeedBack(args.robot_ip, 30005)
         data = feed.feedBackData()
         if data is not None:
-            print(f"  [30005] Feedback: OK (피드백 수신, QActual 등 사용 가능)")
+            print("  [30005] Feedback: OK (피드백 수신, QActual 등 사용 가능)")
             ok_count += 1
         else:
-            print(f"  [30005] Feedback: 연결됐으나 데이터 없음")
+            print("  [30005] Feedback: 연결됐으나 데이터 없음")
     except Exception as e:
         print(f"  [30005] Feedback: 실패 - {e}")
 

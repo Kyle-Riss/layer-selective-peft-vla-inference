@@ -27,7 +27,6 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")  # 디스플레이 없는 환경(Jetson headless) 대응
 import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
 
 # ── 한글 폰트 (없으면 영문 fallback) ────────────────────────────────────────
 try:

@@ -1014,7 +1014,7 @@ class ExecutorSupervisorNode(Node):
                     else ("lookahead" if self._use_mpc_lite else "safety-clamp"))
             lines = [
                 "=" * 50,
-                f"[Inference Metrics]",
+                "[Inference Metrics]",
                 f"  arm                 : {_arm}",
                 f"  resolved_mode       : {self._resolved_mode}",
                 f"  mpc_backend         : {self._smoother.backend if self._use_mpc and self._smoother else '-'}",

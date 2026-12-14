@@ -40,7 +40,7 @@ class CameraCapture:
         try:
             if DOBOT_SCRIPT_DIR not in sys.path:
                 sys.path.insert(0, DOBOT_SCRIPT_DIR)
-            from ctypes import byref, sizeof, memset, cast, POINTER, c_ubyte
+            from ctypes import cast, POINTER
             from MvImport.MvCameraControl_class import (
                 MvCamera,
                 MV_CC_DEVICE_INFO_LIST,
@@ -48,17 +48,7 @@ class CameraCapture:
                 MV_GIGE_DEVICE,
                 MV_USB_DEVICE,
                 MV_TRIGGER_MODE_OFF,
-                MV_FRAME_OUT_INFO_EX,
-                PixelType_Gvsp_Mono8,
-                PixelType_Gvsp_RGB8_Packed,
-                PixelType_Gvsp_BGR8_Packed,
-                PixelType_Gvsp_BayerRG8,
-                PixelType_Gvsp_BayerGR8,
-                PixelType_Gvsp_BayerGB8,
-                PixelType_Gvsp_BayerBG8,
             )
-            import numpy as np
-            import cv2
 
             # 기존 카메라 점유 프로세스는 run_robot_inference.py에서 정리됨
 
@@ -72,7 +62,7 @@ class CameraCapture:
                 print(f"  [camera_capture] HIKRobot MV_CC_EnumDevices 실패: 0x{ret:x}")
                 return False
             if deviceList.nDeviceNum == 0:
-                print(f"  [camera_capture] HIKRobot 카메라 없음 (nDeviceNum=0)")
+                print("  [camera_capture] HIKRobot 카메라 없음 (nDeviceNum=0)")
                 return False
             print(f"  [camera_capture] HIKRobot 카메라 발견: {deviceList.nDeviceNum}개")
 
@@ -119,7 +109,7 @@ class CameraCapture:
             # 스트리밍 시작 후 노출 수렴 대기 (원본 camera_calibration_hikrobot.py는 대기 없지만, 프레임 읽기 실패 시 대기 필요)
             import time
             time.sleep(2.0)  # 노출 수렴 대기
-            print(f"  [camera_capture] HIKRobot 초기화 성공 (스트리밍 시작 후 2초 대기 완료)")
+            print("  [camera_capture] HIKRobot 초기화 성공 (스트리밍 시작 후 2초 대기 완료)")
             return True
         except Exception as e:
             print(f"  [camera_capture] HIKRobot 초기화 예외: {e}")

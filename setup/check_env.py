@@ -1,7 +1,5 @@
 import os
 import sys
-import time
-import subprocess
 
 def print_header(text):
     print(f"\n\033[1;34m{'='*70}\033[0m")

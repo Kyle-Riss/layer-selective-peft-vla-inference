@@ -9,12 +9,12 @@ print("CUDA 환경 확인")
 print("=" * 60)
 
 # 기본 정보
-print(f"\n[PyTorch]")
+print("\n[PyTorch]")
 print(f"  버전: {torch.__version__}")
 print(f"  CUDA 사용 가능: {torch.cuda.is_available()}")
 
 if torch.cuda.is_available():
-    print(f"\n[GPU 정보]")
+    print("\n[GPU 정보]")
     print(f"  디바이스 개수: {torch.cuda.device_count()}")
     print(f"  현재 디바이스: {torch.cuda.current_device()}")
     print(f"  디바이스 이름: {torch.cuda.get_device_name(0)}")
@@ -28,12 +28,12 @@ if torch.cuda.is_available():
     # 현재 메모리 사용량
     allocated = torch.cuda.memory_allocated(0) / (1024**2)  # MB
     reserved = torch.cuda.memory_reserved(0) / (1024**2)  # MB
-    print(f"\n[메모리 사용량]")
+    print("\n[메모리 사용량]")
     print(f"  할당됨: {allocated:.2f} MB")
     print(f"  예약됨: {reserved:.2f} MB")
     
     # 간단한 연산 테스트
-    print(f"\n[GPU 연산 테스트]")
+    print("\n[GPU 연산 테스트]")
     device = torch.device("cuda")
     
     # 작은 행렬 연산
@@ -63,7 +63,7 @@ if torch.cuda.is_available():
     torch.cuda.empty_cache()
     
     allocated = torch.cuda.memory_allocated(0) / (1024**2)
-    print(f"\n[정리 후 메모리]")
+    print("\n[정리 후 메모리]")
     print(f"  할당됨: {allocated:.2f} MB")
     
     print("\n" + "=" * 60)

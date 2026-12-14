@@ -159,11 +159,11 @@ def test_inference(hik: np.ndarray | None, zed: np.ndarray | None,
         "prompt": "approach red object",
     }
 
-    print(f"  obs 구성:")
+    print("  obs 구성:")
     print(f"    exterior_image_1_left (HIK): {hik_frame.shape} mean={hik_frame.mean():.1f} {'[실제 카메라]' if hik is not None else '[zeros - 카메라 없음]'}")
     print(f"    exterior_image_2_left (ZED): {zed_frame.shape} mean={zed_frame.mean():.1f} {'[실제 카메라]' if zed is not None else '[zeros - 카메라 없음]'}")
     print(f"    state: {state}")
-    print(f"    prompt: 'approach red object'")
+    print("    prompt: 'approach red object'")
 
     try:
         t0 = time.monotonic()
@@ -213,10 +213,10 @@ def main():
         print(f"  추론 서버: {'OK' if ok else 'FAIL'}")
 
     print("=" * 50)
-    print(f"\n저장된 이미지 확인:")
+    print("\n저장된 이미지 확인:")
     for f in sorted(SAVE_DIR.glob("*.jpg")):
         print(f"  {f}")
-    print(f"\n빠른 확인 (터미널에서 직접):")
+    print("\n빠른 확인 (터미널에서 직접):")
     print(f"  eog {SAVE_DIR}/*.jpg   # 이미지 뷰어")
     print(f"  ls -lh {SAVE_DIR}/")
 

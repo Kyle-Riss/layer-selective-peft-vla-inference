@@ -20,8 +20,6 @@ camera_state_node — HIKRobot 카메라 + ZED 카메라 + Dobot feedBack 읽기
 from __future__ import annotations
 
 import sys
-import os
-import time
 from pathlib import Path
 
 import numpy as np
@@ -253,7 +251,7 @@ class CameraStateNode(Node):
                 tcp6 = np.asarray(fb["ToolVectorActual"][0], dtype=np.float32)[:6]
                 vel6 = np.asarray(fb["QDActual"][0], dtype=np.float32)[:6]
             else:
-                self.get_logger().warn(f"feedBackData None/empty", throttle_duration_sec=5.0)
+                self.get_logger().warn("feedBackData None/empty", throttle_duration_sec=5.0)
         except Exception as exc:
             self.get_logger().warn(f"feedBackData 실패: {exc}", throttle_duration_sec=5.0)
 
